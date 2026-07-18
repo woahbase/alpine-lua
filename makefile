@@ -32,10 +32,10 @@ TESTCMD   := \
 	# luac -v; \
 	#
 
-# AlpineLinux has multiple versions of lua (5.1...5.4) in their
+# AlpineLinux has multiple versions of lua (5.1...5.5) in their
 # repositories. Skip updating latest tag when building an older
 # version so :latest always points to the most recent release.
-ifneq ($(LUAMAJMIN), 5.4)
+ifneq ($(LUAMAJMIN), 5.5)
 	SKIP_LATESTTAG := 1
 endif
 
