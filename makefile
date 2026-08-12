@@ -113,6 +113,8 @@ OTHERFLAGS := \
 	# -e S6_LUA_PACKAGES="luasocket 3.1.0,luajson 1.3.3" \
 	# -e S6_LUA_USER_PACKAGES="luasocket 3.1.0,luajson 1.3.3" \
 	# -e USERROCKSDIR=/home/alpine/.luarocks \
+	# -e LUAROCKS_INSTALL_ARGS="--server=https://luarocks.org --no-doc" \
+	# -e LUAROCKS_USER_INSTALL_ARGS="--server=https://luarocks.org --no-doc" \
 	# -e TZ=Asia/Kolkata \
 	#
 # all runtime flags combined here

@@ -6,6 +6,7 @@ usercmd () { if [ "X${EUID}" != "X0" ]; then $@; else s6-setuidgid ${PUID:-1000}
 
 # install these packages using luarocks, specified on runtime
 # S6_LUA_PACKAGES=""; # list of packages passed at runtime, if required
+# LUAROCKS_INSTALL_ARGS="";
 if [ -n "${S6_LUA_PACKAGES}" ] \
 && [ "X${EUID}" == "X0" ]; # requires root
 then
@@ -15,7 +16,7 @@ then
     for rock in ${S6_LUA_PACKAGES};
     do
         IFS=$OLDIFS;
-        luarocks install ${rock[@]};
+        luarocks install ${LUAROCKS_INSTALL_ARGS[@]} ${rock[@]};
     done;
     IFS=$OLDIFS;
 fi;
@@ -28,6 +29,7 @@ USERROCKSDIR="${USERROCKSDIR:-${USERHOMEDIR}/.luarocks}";
 # for arbitrary user, directory must exist and be writable
 
 # S6_LUA_USER_PACKAGES=""; # list of packages passed at runtime, if required
+# LUAROCKS_USER_INSTALL_ARGS="";
 if [ -n "${S6_LUA_USER_PACKAGES}" ];
 then
     vecho "Installing user packages: ${S6_LUA_USER_PACKAGES}";
@@ -40,6 +42,7 @@ then
         usercmd \
             luarocks install \
             --tree="${USERROCKSDIR}" \
+            ${LUAROCKS_USER_INSTALL_ARGS:-$LUAROCKS_INSTALL_ARGS} \
             ${rock[@]};
     done;
     IFS=$OLDIFS;
